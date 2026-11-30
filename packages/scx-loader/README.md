@@ -2,8 +2,7 @@
 
 [scx_loader](https://github.com/sched-ext/scx-loader): a D-Bus daemon that
 starts, stops and switches [sched_ext](../scx/) schedulers, with the `scxctl`
-CLI and the `scxtui` terminal UI. Depends on the [scx](../scx/) package for
-the schedulers themselves.
+CLI. Depends on the [scx](../scx/) package for the schedulers themselves.
 
 The `scx_loader.service` unit ships **disabled**.
 
@@ -36,15 +35,18 @@ sudo systemctl enable --now scx_loader
 scxctl get                 # current scheduler + mode
 scxctl switch scx_bpfland
 scxctl stop
-scxtui                     # scheduler list, status, logs
 journalctl -u scx_loader -b
 ```
 
 ## Packaging notes
 
 - Built from the upstream release tag `v<version>` with every crate vendored
-  (same `fetch.sh` path as [scx](../scx/)). `scx_loader`, `scxctl` and
-  `scxtui` moved out of the main scx tree in v1.1.x.
+  (same `fetch.sh` path as [scx](../scx/)). `scx_loader` and `scxctl` moved
+  out of the main scx tree in v1.1.x.
+- `scxtui` was shipped here up to 1.1.3; upstream dropped it in v1.2.0
+  (sched-ext/scx-loader#78) and moved it back to sched-ext/scx as
+  `tools/scxtui`, where it drives `scx.service` and no longer talks to
+  scx_loader.
 - The upstream default config is installed as the vendor default
   (`/usr/share/scx_loader/config.toml`); `/etc/scx_loader.toml` is a conffile
   for local overrides.

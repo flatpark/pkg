@@ -2,7 +2,7 @@
 
 [sched_ext](https://github.com/sched-ext/scx) CPU schedulers (`scx_lavd`,
 `scx_bpfland`, `scx_rusty`, ...) plus a simple `scx.service` driven by
-`/etc/default/scx`. The `scx_loader` D-Bus daemon with `scxctl` and `scxtui`
+`/etc/default/scx`. The `scx_loader` D-Bus daemon with `scxctl`
 is the separate [scx-loader](../scx-loader/) package.
 
 The systemd unit ships **disabled**: nothing starts or switches your CPU

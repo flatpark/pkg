@@ -1,3 +1,11 @@
+scx-loader (1.2.0-1) unstable; urgency=medium
+
+  * New upstream release 1.2.0.
+  * Drop scxtui: removed upstream (sched-ext/scx-loader#78), now lives in
+    sched-ext/scx tools/scxtui and drives scx.service directly.
+
+ -- Komh <mail@guojing.io>  Mon, 30 Nov 2026 09:04:45 +0800
+
 scx-loader (1.1.3-2) unstable; urgency=medium
 
   * Move packaging to flatpark/debian-pkg; published at apt.flatpark.org.
