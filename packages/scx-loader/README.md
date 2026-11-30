@@ -46,7 +46,8 @@ journalctl -u scx_loader -b
 - `scxtui` was shipped here up to 1.1.3; upstream dropped it in v1.2.0
   (sched-ext/scx-loader#78) and moved it back to sched-ext/scx as
   `tools/scxtui`, where it drives `scx.service` and no longer talks to
-  scx_loader.
+  scx_loader. It now ships in the [scx](../scx/) package together with
+  `scxcli` (`Breaks/Replaces: scx-loader (<< 1.2.0)`).
 - The upstream default config is installed as the vendor default
   (`/usr/share/scx_loader/config.toml`); `/etc/scx_loader.toml` is a conffile
   for local overrides.
