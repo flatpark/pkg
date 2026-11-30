@@ -2,7 +2,8 @@
 
 [sched_ext](https://github.com/sched-ext/scx) CPU schedulers (`scx_lavd`,
 `scx_bpfland`, `scx_rusty`, ...) plus a simple `scx.service` driven by
-`/etc/default/scx`. The `scx_loader` D-Bus daemon with `scxctl` and `scxtui`
+`/etc/default/scx`, with the `scxcli` CLI and `scxtui` terminal UI on top of
+it. The `scx_loader` D-Bus daemon with `scxctl`
 is the separate [scx-loader](../scx-loader/) package.
 
 The systemd unit ships **disabled**: nothing starts or switches your CPU
@@ -34,6 +35,18 @@ for its flags. Then:
 
 ```sh
 sudo systemctl enable --now scx
+```
+
+Or let `scxcli` / `scxtui` manage it: they edit `/etc/default/scx` and
+restart the unit for you (through `pkexec` as a normal user; the shipped
+polkit policy lets the console user start/stop a listed scheduler without a
+password).
+
+```sh
+scxcli list                       # recommended schedulers + current state
+pkexec scxcli start scx_cosmos
+pkexec scxcli stop
+scxtui                            # scheduler list, status, logs
 ```
 
 Use either `scx.service` or [scx-loader](../scx-loader/), not both at once.

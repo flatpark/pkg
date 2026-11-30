@@ -18,6 +18,12 @@ Architecture: amd64 arm64 armhf ppc64el s390x
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
+Recommends:
+ pkexec,
+Breaks:
+ scx-loader (<< 1.2.0),
+Replaces:
+ scx-loader (<< 1.2.0),
 Description: sched_ext schedulers and tools
  sched_ext is a Linux kernel feature which enables implementing kernel thread
  schedulers in BPF and dynamically loading them. This package contains various

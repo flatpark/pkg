@@ -1,3 +1,11 @@
+scx (1.1.5-2) unstable; urgency=medium
+
+  * Ship scxcli and scxtui with the shipped catalog and polkit policy;
+    scxtui moved here from scx-loader (dropped upstream in scx-loader 1.2.0).
+    Breaks/Replaces scx-loader (<< 1.2.0) for /usr/bin/scxtui.
+
+ -- Komh <mail@guojing.io>  Mon, 30 Nov 2026 09:30:00 +0800
+
 scx (1.1.5-1) unstable; urgency=medium
 
   * New upstream release 1.1.5.

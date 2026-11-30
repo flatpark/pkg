@@ -24,7 +24,6 @@ Description: DBus loader daemon for sched_ext schedulers
  This package ships:
   * scx_loader - the loader daemon (dbus-activated system service)
   * scxctl     - command line client (get/list/start/switch/stop/...)
-  * scxtui     - terminal UI for scheduler management and status
  .
  Configure via /etc/scx_loader.toml; enable with
  `systemctl enable --now scx_loader.service`.
