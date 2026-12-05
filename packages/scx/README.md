@@ -3,8 +3,7 @@
 [sched_ext](https://github.com/sched-ext/scx) CPU schedulers (`scx_lavd`,
 `scx_bpfland`, `scx_rusty`, ...) plus a simple `scx.service` driven by
 `/etc/default/scx`, with the `scxcli` CLI and `scxtui` terminal UI on top of
-it. The `scx_loader` D-Bus daemon with `scxctl`
-is the separate [scx-loader](../scx-loader/) package.
+it.
 
 The systemd unit ships **disabled**: nothing starts or switches your CPU
 scheduler until you opt in.
@@ -48,8 +47,6 @@ pkexec scxcli start scx_cosmos
 pkexec scxcli stop
 scxtui                            # scheduler list, status, logs
 ```
-
-Use either `scx.service` or [scx-loader](../scx-loader/), not both at once.
 
 For a quick test without any service, run a scheduler in the foreground;
 `Ctrl-C` returns you to the kernel's default scheduler:

@@ -3,7 +3,7 @@
 # is installed on the host. Artifacts land in out/<source>/.
 #
 #   ./build.sh strata
-#   ./build.sh scx scx-loader
+#   ./build.sh scx strata
 #   ./build.sh            # every package
 #
 # DEB_BUILD_OPTIONS defaults to "nocheck noautodbgsym parallel=<nproc>".

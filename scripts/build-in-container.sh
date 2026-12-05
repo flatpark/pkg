@@ -48,7 +48,7 @@ debs=("$WORK"/*.deb)
 [ ${#debs[@]} -gt 0 ] || die "no .deb produced"
 
 log "install test"
-# A dependency on another package of this repository (scx-loader -> scx)
+# A dependency on another package of this repository
 # cannot come from sid, and that package may not be published yet. Stand in
 # for it with an equivs stub at its current changelog version; every other
 # dependency must still resolve against sid.
