@@ -28,7 +28,6 @@ both current through later upgrades.
 | [honk](packages/honk/) | `honk-core`, eBPF transparent proxy (dae syntax, doona web UI) + `honk-core.service`; tracks pre-releases | upstream release `.deb`, repackaged |
 | [regreet](packages/regreet/) | ReGreet, GTK 4 greeter for greetd | source (release tag) |
 | [scx](packages/scx/) | sched_ext CPU schedulers + `scx.service` | source (release tag) |
-| [scx-loader](packages/scx-loader/) | `scx_loader` daemon, `scxctl`, `scxtui` | source (release tag) |
 | [strata](packages/strata/) | Strata, keyboard-first GTK 4 file manager | upstream release binary, repackaged |
 | [sysc-greet](packages/sysc-greet/) | sysc-greet, ASCII-art terminal greeter for greetd (in kitty) | source (release tag) |
 | [flatpark-archive-keyring](packages/flatpark-archive-keyring/) | the repository's key and apt source | this repo |
@@ -78,7 +77,7 @@ packages/<source>/
 1. Create `packages/<source>/` with `debian/`, `fetch.sh` and a README.
    - Repacking an upstream binary: copy `packages/strata/`, pin the artifact
      in `meta.json`, use `fetch_pinned`.
-   - Building a Rust project from a tag: copy `packages/scx-loader/`, which
+   - Building a Rust project from a tag: copy `packages/regreet/`, which
      uses `scripts/cargo/fetch-tag.sh`.
 2. Add `resolve-update.sh` so the update check tracks it, and `smoke.sh` if a
    quick check fits.
