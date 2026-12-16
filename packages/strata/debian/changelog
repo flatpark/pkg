@@ -1,3 +1,9 @@
+strata (1.4.0-1) unstable; urgency=medium
+
+  * New upstream release 1.4.0.
+
+ -- Komh <mail@guojing.io>  Wed, 16 Dec 2026 01:20:54 +0000
+
 strata (1.3.1-1) unstable; urgency=medium
 
   * New upstream release 1.3.1.
