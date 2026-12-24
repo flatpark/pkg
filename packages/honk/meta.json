@@ -1,7 +1,7 @@
 {
   "automerge": false,
   "source": {
-    "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.7/honk-core-v0.1.0-beta.7-x86_64.deb",
-    "sha256": "62a4f3307300d8c360058b0a047aaad3169707a3b585c47227edd6a339d37cb6"
+    "url": "https://github.com/daeuniverse/honk/releases/download/v0.1.0-beta.8/honk-core-v0.1.0-beta.8-x86_64.deb",
+    "sha256": "e0c88ffb7ae4c99755f0345cfbf3d95980355dcf8e72b2e017c03b304b3a8745"
   }
 }
