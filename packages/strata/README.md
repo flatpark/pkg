@@ -48,8 +48,7 @@ its docs ask other packages not to reuse it, so this package does not ship
 one.
 
 New stable releases are picked up by the daily update check, built,
-install-tested and merged automatically (`"automerge": true` in
-`meta.json`). Nightly and preview builds are not packaged.
+install-tested and released automatically. Nightly and preview builds are not packaged.
 
 ## Packaging notes
 

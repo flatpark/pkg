@@ -8,10 +8,10 @@
 #                       (see scripts/build-in-container.sh for the contract)
 #   resolve-update.sh   optional; prints the newest upstream release as JSON
 #   meta.json           optional; upstream pin + policy:
-#                         "automerge": true   merge update PRs once built
 #                         "update": "issue"   updates open an issue instead of
-#                                             a PR (patched packages that need
-#                                             a manual rebase)
+#                                             being committed (patched
+#                                             packages that need a manual
+#                                             rebase)
 #                         "publish": false    never release to the apt repo
 #
 # Every built version becomes one GitHub Release tagged <source>_<version>.

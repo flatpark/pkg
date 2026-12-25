@@ -48,4 +48,3 @@ Revert by restoring the previous `command` and `user`.
   backgrounds show.
 - The polkit rule allowing reboot/shutdown for `_greetd` is installed as
   `/usr/share/polkit-1/rules.d/85-sysc-greet.rules`.
-- Version bumps wait for review (`"automerge": false`).

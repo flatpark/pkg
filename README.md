@@ -42,7 +42,7 @@ packages/<source>/
                       single source of truth for the version
   fetch.sh            version -> ready-to-build source tree
   resolve-update.sh   newest upstream release (FlatPark's resolver JSON)
-  meta.json           upstream pin (url + sha256) and "automerge" policy
+  meta.json           optional: upstream pin (url + sha256) and policy
   smoke.sh            optional post-install check
   README.md
 ```
@@ -63,9 +63,10 @@ packages/<source>/
   asset. apt verifies every `.deb` against the signed hashes, so the redirect
   costs no trust, and package bytes never touch R2.
 - **Updates.** `update-check.yml` runs each resolver daily. A newer upstream
-  version gets a changelog entry and a re-pin, is built and tested, and lands
-  as a PR from `auto/update-<source>`. Packages with `"automerge": true` are
-  merged and released right away; the rest wait for review. Packages with
+  version gets a changelog entry and a re-pin, is built and tested, and is
+  committed straight to `main` and released (GitHub Actions bypasses the
+  `main` ruleset for this; a failed build leaves `main` alone and the next
+  day's run tries again). Packages with
   `"update": "issue"` carry local patches that need a manual rebase: they are
   not bumped, a newer version opens an issue instead. `"publish": false`
   keeps a package out of the release and the apt repository.

@@ -40,4 +40,3 @@ Optional configuration: `/etc/greetd/regreet.toml` (start from
   `org.freedesktop.Accounts` over D-Bus, and regreet panics without it.
 - Background images are decoded by glycin (`glycin-loaders`, `bubblewrap`,
   recommended).
-- Version bumps wait for review (`"automerge": false`).
