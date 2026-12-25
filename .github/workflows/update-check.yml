@@ -1,9 +1,11 @@
 name: update-check
 
 # Daily: for each package with a resolver, bump to the newest upstream
-# release, build it, and open (or refresh) a PR from auto/update-<source>.
-# Packages with "automerge": true in meta.json are merged once the build
-# passes, and release.yml is dispatched; the rest wait for review.
+# release, build it (fetch, build, install test, smoke test: what ci.yml
+# runs), commit it straight to main and dispatch release.yml (pushes made
+# with GITHUB_TOKEN trigger no workflows). GitHub Actions is a bypass actor
+# of the "protect main" ruleset for this. A failed build or push leaves main
+# untouched, so the next run simply tries again.
 # Packages with "update": "issue" (local patches that need a manual rebase)
 # are neither bumped nor built: a newer version opens an issue instead.
 
@@ -14,7 +16,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
   actions: write
   issues: write
 
@@ -80,46 +81,27 @@ jobs:
           v="$(scripts/check-update.sh "$SRC")"
           echo "version=$v" >> "$GITHUB_OUTPUT"
 
-      - name: Skip if already proposed
-        id: open
-        if: steps.bump.outputs.version != ''
-        run: |
-          title="$SRC: update to ${{ steps.bump.outputs.version }}"
-          if gh pr list --state open --head "auto/update-$SRC" --json title -q '.[].title' | grep -Fxq "$title"; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          fi
-          echo "title=$title" >> "$GITHUB_OUTPUT"
-
       - name: Build
-        if: steps.bump.outputs.version != '' && steps.open.outputs.skip != 'true'
+        if: steps.bump.outputs.version != ''
         run: ./build.sh "$SRC"
 
-      - name: Open PR
-        if: steps.bump.outputs.version != '' && steps.open.outputs.skip != 'true'
+      - name: Commit to main
+        if: steps.bump.outputs.version != ''
         env:
-          TITLE: ${{ steps.open.outputs.title }}
+          TITLE: "${{ matrix.source }}: update to ${{ steps.bump.outputs.version }}"
         run: |
           set -eu
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "auto/update-$SRC"
           git add "packages/$SRC"
           git commit -qm "$TITLE"
-          git push -f origin "auto/update-$SRC"
-          body="Opened by update-check. The package was built, install-tested and smoke-tested in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
-          n="$(gh pr list --state open --head "auto/update-$SRC" --json number -q '.[0].number')"
-          if [ -n "$n" ]; then
-            gh pr edit "$n" --title "$TITLE" --body "$body"
-          else
-            gh pr create --head "auto/update-$SRC" --title "$TITLE" --body "$body"
-          fi
-
-      - name: Merge
-        if: steps.bump.outputs.version != '' && steps.open.outputs.skip != 'true'
-        run: |
-          if [ "$(jq -r '.automerge // false' "packages/$SRC/meta.json" 2>/dev/null)" = true ]; then
-            gh pr merge "auto/update-$SRC" --squash --delete-branch
-            gh workflow run release.yml --ref main
-          else
-            echo "$SRC: no automerge, left for review"
-          fi
+          # Other matrix jobs may push first; their commits touch other packages.
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              gh workflow run release.yml --ref main
+              exit 0
+            fi
+            sleep $((i * 5))
+            git pull -q --rebase origin main
+          done
+          exit 1

@@ -74,6 +74,5 @@ journalctl -u scx -b
   adapted for the Debian toolchain: sid's `rustc`/`cargo` instead of Ubuntu's
   `rust-1.91`, `bpftool` instead of `linux-tools-*`, and LTO disabled
   (`debian/patches/0001-disable-lto.patch`) to keep link-time memory down.
-- Version bumps are proposed by the daily update check but **not merged
-  automatically** (`"automerge": false` in `meta.json`): a scheduler release
-  is worth a look before it reaches the kernel.
+- New releases are picked up by the daily update check, built,
+  install-tested and released automatically.

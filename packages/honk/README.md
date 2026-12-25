@@ -70,9 +70,9 @@ way. Removing the package stops and disables it.
 
 The daily update check follows **every** upstream version tag, pre-releases
 included (`vX.Y.Z` and `vX.Y.Z-alpha|beta|rc.N`; the rolling `debug*` builds
-are skipped). New versions are built and install-tested, but wait for review
-(`"automerge": false` in `meta.json`): honk is an alpha network daemon that
-restarts on upgrade and still changes configuration between minor versions.
+are skipped). New versions are built, install-tested and released
+automatically, so mind that honk is an alpha network daemon that restarts on
+upgrade and still changes configuration between minor versions.
 Upstream's `0.1.0-beta.5` is packaged as `0.1.0~beta.5-1`, so the final
 `0.1.0` sorts above it.
 
